@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA-X7 | NeuralTech Dynamics - Future of Humanoid Intelligence</title>
+    <meta name="description" content="Meet ARIA-X7, the most advanced humanoid robot with emotional intelligence, neural processing, and adaptive learning capabilities.">
+    
+    <!-- Spline Runtime -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.56/build/spline-viewer.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* MANDATORY COLOR RESTRICTION - THE 90/10 RULE */
+        :root {
+            /* Backgrounds - Dark Theme Foundation */
+            --bg-primary: #000000;           /* Main page background */
+            --bg-secondary: #121212;         /* Card/section backgrounds */
+            --bg-overlay: rgba(255, 255, 255, 0.1); /* Subtle overlays */
+            
+            /* Text - High Contrast for Dark Theme */
+            --text-primary: #FFFFFF;         /* Main headings and content */
+            --text-secondary: rgba(255, 255, 255, 0.85); /* Supporting text */
+            --text-muted: #4D4D4D;           /* Muted text, navigation */
+            
+            /* Borders - Subtle Dark Theme */
+            --border-subtle: rgba(255, 255, 255, 0.25); /* Subtle separators */
+            --border-medium: rgba(255, 255, 255, 0.4);  /* Standard borders */
+            
+            /* MAIN ACCENT COLORS - Brand Colors Only */
+            --brand-primary: #00FFD1;        /* Primary brand cyan-green */
+            --brand-hover: rgba(0, 255, 209, 0.1); /* Hover backgrounds */
+            --brand-active: #6FD2C0;         /* Active states */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        /* Typography Scale - High Contrast Dark Theme */
+        .display-huge { font-size: 66px; font-weight: 600; line-height: 1.1; letter-spacing: -0.62px; color: var(--text-primary); }
+        .display-large { font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--text-primary); }
+        .display-medium { font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--text-primary); }
+
+        .heading-1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; color: var(--text-primary); }
+        .heading-2 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--text-primary); }
+        .heading-3 { font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--text-primary); }
+
+        .body-large { font-size: 20px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--text-primary); }
+        .body-medium { font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--text-secondary); }
+        .body-small { font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--text-secondary); }
+        .body-muted { font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--text-muted); }
+
+        .button-text { font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+        .nav-text { font-size: 18px; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+
+        /* Button Components - Sharp edges */
+        .btn-primary {
+            background: var(--brand-primary);
+            color: #000000;
+            border: none;
+            border-radius: 0px;
+            padding: 14px 24px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease-in-out;
+            min-height: 56px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-hover);
+            color: var(--brand-primary);
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 255, 209, 0.3);
+        }
+
+        .btn-primary:active {
+            background: var(--brand-active);
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 0px;
+            padding: 14px 24px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease-in-out;
+            min-height: 56px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        .btn-secondary:hover {
+            background: #FFFFFF;
+            color: #000000;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary:active {
+            background: #F0F0F0;
+            transform: scale(0.98);
+        }
+
+        /* Navigation Header - Fixed Dark Header */
+        .dark-header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 7.6923%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .dark-logo {
+            height: 40px;
+            cursor: pointer;
+            color: var(--brand-primary);
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .dark-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .dark-nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .dark-nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .dark-nav-link.active {
+            color: var(--brand-active);
+        }
+
+        /* Layout System */
+        .dark-full-container {
+            width: 100%;
+            margin: 0;
+            padding: 0 7.6923%;
+            background: var(--bg-primary);
+        }
+
+        .dark-content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero-split {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 60px;
+        }
+
+        .hero-3d {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spline-container {
+            width: 700px;
+            height: 700px;
+            overflow: visible;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cards and Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 40px;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .feature-card:hover {
+            border-color: var(--brand-primary);
+            box-shadow: 0 8px 32px rgba(0, 255, 209, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .spec-category {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 30px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .pricing-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 40px;
+            position: relative;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--brand-primary);
+            box-shadow: 0 8px 32px rgba(0, 255, 209, 0.2);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px rgba(0, 255, 209, 0.3);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-primary);
+            color: #000000;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Forms */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 2px rgba(0, 255, 209, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mb-16 { margin-bottom: 4rem; }
+        .py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-4xl { max-width: 56rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-3 { gap: 0.75rem; }
+        .w-full { width: 100%; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .text-right { text-align: right; }
+        .font-semibold { font-weight: 600; }
+        .block { display: block; }
+
+        /* Icons */
+        .icon {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: var(--brand-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-small {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-icon-container {
+            padding: 12px;
+            background: var(--brand-hover);
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stars */
+        .star {
+            width: 20px;
+            height: 20px;
+            fill: var(--brand-primary);
+            stroke: var(--brand-primary);
+        }
+
+        /* Bullet points */
+        .bullet {
+            width: 6px;
+            height: 6px;
+            background: var(--brand-primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .dark-header {
+                padding: 16px 20px;
+                height: 70px;
+            }
+            
+            .dark-nav {
+                display: none;
+            }
+            
+            .hero-split {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 70px;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .spline-container {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .display-huge { font-size: 48px; }
+            .display-large { font-size: 36px; }
+            .display-medium { font-size: 28px; }
+            
+            .dark-full-container {
+                padding: 0 20px;
+            }
+            
+            .md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .md\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .dark-header {
+                padding: 16px 5%;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* Animation keyframes */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Section backgrounds */
+        .bg-secondary {
+            background: var(--bg-secondary);
+        }
+
+        /* Separator */
+        .separator {
+            height: 1px;
+            background: var(--border-subtle);
+            border: none;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="dark-header">
+        <a href="#" class="dark-logo">NeuralTech Dynamics</a>
+        <nav class="dark-nav">
+            <a href="#features" class="dark-nav-link">Features</a>
+            <a href="#specifications" class="dark-nav-link">Specifications</a>
+            <a href="#pricing" class="dark-nav-link">Pricing</a>
+            <a href="#about" class="dark-nav-link">About</a>
+            <a href="#contact" class="dark-nav-link">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="dark-full-container">
+        <div class="hero-split">
+            <div class="hero-content">
+                <h1 class="display-huge mb-6">Meet ARIA-X7</h1>
+                <p class="display-medium mb-4" style="color: var(--brand-primary);">
+                    Adaptive Reasoning Intelligence Assistant
+                </p>
+                <p class="body-large mb-8" style="color: var(--text-secondary);">
+                    Pioneering the Future of Humanoid Intelligence
+                </p>
+                <p class="body-medium mb-12 max-w-2xl">
+                    Experience the future of humanoid robotics with advanced neural processing, 
+                    emotional intelligence, and adaptive learning capabilities that redefine 
+                    human-robot interaction.
+                </p>
+                <div class="flex gap-6">
+                    <button class="btn-primary" onclick="scrollToSection('pricing')">
+                        Start Your Journey
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('features')">
+                        Explore Features
+                    </button>
+                </div>
+            </div>
+            <div class="hero-3d">
+                <div class="spline-container">
+                    <spline-viewer url="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode" loading-anim-type="spinner-small-dark" style="width: 100%; height: 100%;"></spline-viewer>
+                    <div id="spline-fallback" style="display: none; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(0, 255, 209, 0.1), rgba(0, 255, 209, 0.05)); border-radius: 50%; animation: pulse 3s ease-in-out infinite; align-items: center; justify-content: center; color: var(--brand-primary); font-size: 18px;">
+                        3D Loading...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="dark-full-container py-24">
+        <div class="dark-content-container">
+            <div class="text-center mb-16">
+                <h2 class="display-large mb-6">Revolutionary Capabilities</h2>
+                <p class="body-large max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    ARIA-X7 combines cutting-edge technology with intuitive design 
+                    to deliver unprecedented performance in humanoid robotics.
+                </p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="feature-icon-container">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5a2.5 2.5 0 0 1 2.5-2.5A2.5 2.5 0 0 1 17 4.5c0 .28-.06.54-.17.78l2.17 2.17a.5.5 0 0 1 0 .7l-2.17 2.18c.11.24.17.5.17.78a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 12 10.5a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 7 10.5c0-.28.06-.54.17-.78L5 7.55a.5.5 0 0 1 0-.7l2.17-2.17A2.49 2.49 0 0 1 7 4.5A2.5 2.5 0 0 1 9.5 2Z"/>
+                                <path d="M12 16v6"/>
+                                <path d="m16 20-4-4-4 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="heading-2">Advanced Neural Processing</h3>
+                    </div>
+                    <p class="body-medium">Powered by quantum-enhanced neural networks capable of processing 2.3 petaflops</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="feature-icon-container">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <h3 class="heading-2">Emotional Intelligence</h3>
+                    </div>
+                    <p class="body-medium">Recognizes and responds to human emotions with 97.8% accuracy</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="feature-icon-container">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>
+                            </svg>
+                        </div>
+                        <h3 class="heading-2">Adaptive Learning</h3>
+                    </div>
+                    <p class="body-medium">Continuously evolves through machine learning and real-world interactions</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="feature-icon-container">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <circle cx="10" cy="16" r="2"/>
+                                <path d="m16 16-4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="heading-2">Autonomous Navigation</h3>
+                    </div>
+                    <p class="body-medium">Advanced LIDAR and computer vision for seamless indoor/outdoor movement</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="feature-icon-container">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="heading-2">Multi-Language Support</h3>
+                    </div>
+                    <p class="body-medium">Fluent in 47 languages with real-time translation capabilities</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="feature-icon-container">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="heading-2">Secure Connectivity</h3>
+                    </div>
+                    <p class="body-medium">End-to-end encrypted communication with quantum security protocols</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specifications -->
+    <section id="specifications" class="dark-full-container py-24 bg-secondary">
+        <div class="dark-content-container">
+            <div class="text-center mb-16">
+                <h2 class="display-large mb-6">Technical Specifications</h2>
+                <p class="body-large max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    Built with precision engineering and state-of-the-art components for 
+                    optimal performance and reliability.
+                </p>
+            </div>
+
+            <div class="spec-grid">
+                <div class="spec-category">
+                    <h3 class="heading-1 mb-6" style="color: var(--brand-primary);">Physical</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="body-medium">Height:</span>
+                            <span class="body-medium font-semibold">175 cm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Weight:</span>
+                            <span class="body-medium font-semibold">85 kg</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Materials:</span>
+                            <span class="body-medium font-semibold text-right">Carbon fiber composite, titanium alloy</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Mobility:</span>
+                            <span class="body-medium font-semibold text-right">Bipedal locomotion, 6 km/h max speed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spec-category">
+                    <h3 class="heading-1 mb-6" style="color: var(--brand-primary);">Cognitive</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="body-medium">Processor:</span>
+                            <span class="body-medium font-semibold text-right">NeuralCore X7 Quantum Processor</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Memory:</span>
+                            <span class="body-medium font-semibold">64TB Neural Storage</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Response Time:</span>
+                            <span class="body-medium font-semibold">< 50ms</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Learning:</span>
+                            <span class="body-medium font-semibold text-right">Unlimited adaptive learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spec-category">
+                    <h3 class="heading-1 mb-6" style="color: var(--brand-primary);">Interaction</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="body-medium">Voice:</span>
+                            <span class="body-medium font-semibold text-right">Natural language processing</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Vision:</span>
+                            <span class="body-medium font-semibold text-right">4K stereo vision, thermal imaging</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Touch:</span>
+                            <span class="body-medium font-semibold text-right">Full-body haptic feedback</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Connectivity:</span>
+                            <span class="body-medium font-semibold text-right">WiFi 6E, 5G, Bluetooth 5.3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spec-category">
+                    <h3 class="heading-1 mb-6" style="color: var(--brand-primary);">Power System</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="body-medium">Battery Life:</span>
+                            <span class="body-medium font-semibold">18 hours continuous operation</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Charging:</span>
+                            <span class="body-medium font-semibold">2 hours (fast charge)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Consumption:</span>
+                            <span class="body-medium font-semibold">150W average</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="body-medium">Backup:</span>
+                            <span class="body-medium font-semibold">Emergency mode: 48 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="dark-full-container py-24">
+        <div class="dark-content-container">
+            <div class="text-center mb-16">
+                <h2 class="display-large mb-6">Choose Your Package</h2>
+                <p class="body-large max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    Select the perfect configuration for your needs. All packages include 
+                    comprehensive support and training programs.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="mb-6">
+                        <h3 class="heading-1 mb-2">Standard Package</h3>
+                        <div class="display-medium mb-4" style="color: var(--brand-primary);">$89,999</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">ARIA-X7 Humanoid Robot</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Standard neural processing package</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">1-year warranty</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Basic support package</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Standard charging station</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary w-full" onclick="selectPackage('Standard Package', '$89,999')">
+                        Select Package
+                    </button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="mb-6">
+                        <h3 class="heading-1 mb-2">Professional Package</h3>
+                        <div class="display-medium mb-4" style="color: var(--brand-primary);">$129,999</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">ARIA-X7 Humanoid Robot</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Enhanced neural processing package</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Advanced learning modules</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">2-year warranty</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Priority support package</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Fast charging station</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Professional development tools</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary w-full" onclick="selectPackage('Professional Package', '$129,999')">
+                        Select Package
+                    </button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="mb-6">
+                        <h3 class="heading-1 mb-2">Enterprise Package</h3>
+                        <div class="display-medium mb-4" style="color: var(--brand-primary);">$199,999</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">ARIA-X7 Humanoid Robot</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Enterprise neural processing package</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Custom learning modules</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">3-year warranty</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">24/7 enterprise support</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Wireless charging ecosystem</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Full development suite</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">On-site installation and training</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary w-full" onclick="selectPackage('Enterprise Package', '$199,999')">
+                        Select Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="dark-full-container py-24 bg-secondary">
+        <div class="dark-content-container">
+            <div class="text-center mb-16">
+                <h2 class="display-large mb-6">About NeuralTech Dynamics</h2>
+                <p class="body-large max-w-4xl mx-auto" style="color: var(--text-secondary);">
+                    Founded in 2019, NeuralTech Dynamics has been at the forefront 
+                    of humanoid robotics innovation. Our mission is to create intelligent, empathetic robots 
+                    that enhance human capabilities and improve quality of life across various industries.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-16">
+                <div>
+                    <h3 class="heading-1 mb-6" style="color: var(--brand-primary);">Our Vision</h3>
+                    <p class="body-medium mb-6">
+                        We envision a future where humanoid robots seamlessly integrate into society, 
+                        providing assistance, companionship, and enhancing human potential across healthcare, 
+                        education, and beyond.
+                    </p>
+                    <p class="body-medium">
+                        Our commitment to ethical AI development ensures that our robots are designed 
+                        with human values and safety as the highest priorities.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="heading-1 mb-6" style="color: var(--brand-primary);">Applications</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Healthcare assistance and elderly care</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Educational support and tutoring</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Home automation and security</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Research and development assistance</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Entertainment and companionship</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bullet"></div>
+                            <span class="body-medium">Industrial inspection and maintenance</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="mb-16">
+                <h3 class="heading-1 mb-8 text-center" style="color: var(--brand-primary);">
+                    What Experts Say
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="feature-card">
+                        <div class="flex mb-4">
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                        </div>
+                        <p class="body-medium mb-4">"ARIA-X7 represents a quantum leap in humanoid robotics. The emotional intelligence is unprecedented."</p>
+                        <div>
+                            <p class="body-small font-semibold">Dr. Sarah Chen</p>
+                            <p class="body-muted">Director of Robotics, MIT</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="flex mb-4">
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                        </div>
+                        <p class="body-medium mb-4">"We've integrated ARIA-X7 into our research facility. The adaptive learning capabilities are revolutionary."</p>
+                        <div>
+                            <p class="body-small font-semibold">Marcus Rodriguez</p>
+                            <p class="body-muted">CTO, TechVision Corp</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="flex mb-4">
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                            <svg class="star" viewBox="0 0 24 24">
+                                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                            </svg>
+                        </div>
+                        <p class="body-medium mb-4">"In healthcare settings, ARIA-X7's empathetic responses have improved patient outcomes significantly."</p>
+                        <div>
+                            <p class="body-small font-semibold">Dr. Emily Watson</p>
+                            <p class="body-muted">Healthcare Innovation Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="dark-full-container py-24">
+        <div class="dark-content-container">
+            <div class="text-center mb-16">
+                <h2 class="display-large mb-6">Get In Touch</h2>
+                <p class="body-large max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    Ready to bring ARIA-X7 to your organization? Contact our team 
+                    for a personalized consultation and demonstration.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h3 class="heading-1 mb-8" style="color: var(--brand-primary);">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <svg class="icon-small" viewBox="0 0 24 24">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <div>
+                                <p class="body-medium font-semibold">Phone</p>
+                                <p class="body-muted">+1 (555) 123-ARIA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <svg class="icon-small" viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <div>
+                                <p class="body-medium font-semibold">Email</p>
+                                <p class="body-muted">contact@neuraltechdynamics.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <svg class="icon-small" viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <div>
+                                <p class="body-medium font-semibold">Headquarters</p>
+                                <p class="body-muted">Silicon Valley, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                        <h3 class="heading-2 mb-6">Send us a message</h3>
+                        
+                        <div class="form-group">
+                            <label class="body-medium font-semibold mb-2 block">Name *</label>
+                            <input
+                                type="text"
+                                required
+                                class="form-input"
+                                name="name"
+                                placeholder="Your full name"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="body-medium font-semibold mb-2 block">Email *</label>
+                            <input
+                                type="email"
+                                required
+                                class="form-input"
+                                name="email"
+                                placeholder="your.email@company.com"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="body-medium font-semibold mb-2 block">Company</label>
+                            <input
+                                type="text"
+                                class="form-input"
+                                name="company"
+                                placeholder="Your company name"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="body-medium font-semibold mb-2 block">Interested Package</label>
+                            <select class="form-select" name="package" id="packageSelect">
+                                <option value="">Select a package</option>
+                                <option value="Standard Package">Standard Package</option>
+                                <option value="Professional Package">Professional Package</option>
+                                <option value="Enterprise Package">Enterprise Package</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="body-medium font-semibold mb-2 block">Message *</label>
+                            <textarea
+                                required
+                                class="form-input form-textarea"
+                                name="message"
+                                placeholder="Tell us about your requirements and how ARIA-X7 can help your organization..."
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dark-full-container py-16 bg-secondary" style="border-top: 1px solid var(--border-subtle);">
+        <div class="dark-content-container">
+            <div class="text-center">
+                <div class="heading-2 mb-4" style="color: var(--brand-primary);">
+                    NeuralTech Dynamics
+                </div>
+                <p class="body-muted mb-8">Pioneering the Future of Humanoid Intelligence</p>
+                <hr class="separator">
+                <p class="body-muted">
+                    © 2025 NeuralTech Dynamics. All rights reserved. | 
+                    Pioneering the future of humanoid intelligence since 2019.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Package selection function
+        function selectPackage(packageName, price) {
+            document.getElementById('packageSelect').value = packageName;
+            scrollToSection('contact');
+            
+            // Add visual feedback
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Selected!';
+            button.style.background = 'var(--brand-active)';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'var(--brand-primary)';
+            }, 2000);
+        }
+
+        // Contact form submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                company: formData.get('company'),
+                package: formData.get('package'),
+                message: formData.get('message')
+            };
+            
+            console.log('Contact form submitted:', data);
+            alert('Thank you for your interest! We will contact you within 24 hours.');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Navigation active state
+        window.addEventListener('scroll', function() {
+            const sections = ['features', 'specifications', 'pricing', 'about', 'contact'];
+            const navLinks = document.querySelectorAll('.dark-nav-link');
+            
+            sections.forEach((sectionId, index) => {
+                const section = document.getElementById(sectionId);
+                const rect = section.getBoundingClientRect();
+                
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    navLinks[index].classList.add('active');
+                }
+            });
+        });
+
+        // Spline fallback for slow connections
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const splineViewer = document.querySelector('spline-viewer');
+                const fallback = document.getElementById('spline-fallback');
+                
+                if (splineViewer && !splineViewer.querySelector('canvas')) {
+                    splineViewer.style.display = 'none';
+                    fallback.style.display = 'flex';
+                }
+            }, 5000);
+        });
+
+        // Add loading animation to buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.type !== 'submit') {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.02)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 100);
+                    }, 100);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
